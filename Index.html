@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<title>PennyFinder — Find More. Spend Less.</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#101010;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292929}
+.logo{font-size:24px;font-weight:900;letter-spacing:-1px}
+.logo span{color:#a5ed70}
+header small{color:#aaa}
+main{max-width:1100px;margin:auto;padding:45px 6%}
+.hero{text-align:center;margin:35px 0 45px}
+.hero h1{font-size:clamp(36px,7vw,65px);letter-spacing:-2px}
+.hero h1 span{color:#a5ed70}
+.hero p{color:#aaa;margin-top:12px;font-size:15px}
+.search{margin:28px auto;max-width:520px}
+.search input{width:100%;padding:16px;border:1px solid #333;border-radius:12px;background:#1c1c1c;color:white;font-size:15px;outline:none}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.section-title h2{font-size:22px}
+.section-title span{font-size:12px;color:#a5ed70}
+.deals{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#1c1c1c;border:1px solid #303030;border-radius:15px;overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:#a5ed70}
+.product-image{height:155px;background:#262626;display:grid;place-items:center;font-size:48px}
+.info{padding:17px}
+.tag{font-size:11px;color:#a5ed70;font-weight:bold}
+.info h3{margin:10px 0;font-size:17px}
+.prices{display:flex;gap:9px;align-items:center;margin-bottom:16px}
+.price{font-size:22px;font-weight:bold}
+.old{color:#777;text-decoration:line-through;font-size:13px}
+.discount{color:#a5ed70;font-size:12px}
+.unlock{width:100%;padding:13px;background:#a5ed70;color:#101010;border:0;border-radius:9px;font-weight:800;font-size:14px;cursor:pointer}
+.unlock:hover{background:#c2ff91}
+.empty{text-align:center;color:#888;padding:30px;display:none}
+footer{text-align:center;padding:35px;color:#777;font-size:12px;border-top:1px solid #292929;margin-top:60px}
+@media(max-width:500px){main{padding-top:25px}.hero{margin-top:25px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">PENNY<span>FINDER</span></div>
+<small>Find more. Spend less.</small>
+</header>
+<main>
+<section class="hero">
+<h1>Deals worth <span>finding.</span></h1>
+<p>Discover great finds without paying full price.</p>
+<div class="search">
+<input id="search" type="search" placeholder="Search deals..." oninput="filterDeals()">
+</div>
+</section>
+<div class="section-title">
+<h2>Latest deals</h2>
+<span>FIND YOUR NEXT BARGAIN</span>
+</div>
+<div class="deals" id="deals">
+<div class="card">
+<div class="product-image">🎧</div>
+<div class="info">
+<div class="tag">EXAMPLE DEAL</div>
+<h3>Wireless Headphones</h3>
+<div class="prices"><span class="price">$29.99</span><span class="old">$49.99</span><span class="discount">-40%</span></div>
+<button class="unlock" onclick="alert('This is a sample deal. Real deal unlocking will be added later.')">Unlock deal →</button>
+</div>
+</div>
+<div class="card">
+<div class="product-image">⌚</div>
+<div class="info">
+<div class="tag">EXAMPLE DEAL</div>
+<h3>Smart Watch</h3>
+<div class="prices"><span class="price">$39.99</span><span class="old">$59.99</span><span class="discount">-33%</span></div>
+<button class="unlock" onclick="alert('This is a sample deal. Real deal unlocking will be added later.')">Unlock deal →</button>
+</div>
+</div>
+<div class="card">
+<div class="product-image">🎮</div>
+<div class="info">
+<div class="tag">EXAMPLE DEAL</div>
+<h3>Gaming Controller</h3>
+<div class="prices"><span class="price">$24.99</span><span class="old">$39.99</span><span class="discount">-38%</span></div>
+<button class="unlock" onclick="alert('This is a sample deal. Real deal unlocking will be added later.')">Unlock deal →</button>
+</div>
+</div>
+</div>
+<div class="empty" id="empty">No deals found.</div>
+</main>
+<footer>© 2026 PennyFinder. Find more. Spend less.</footer>
+<script>
+function filterDeals(){
+const query=document.getElementById('search').value.toLowerCase();
+let visible=0;
+document.querySelectorAll('.card').forEach(card=>{
+const match=card.innerText.toLowerCase().includes(query);
+card.style.display=match?'':'none';
+if(match)visible++;
+});
+document.getElementById('empty').style.display=visible?'none':'block';
+}
+</script>
+</body>
+</html>
